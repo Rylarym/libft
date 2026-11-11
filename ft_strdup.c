@@ -1,4 +1,6 @@
-char    *strdup(const char *s)
+#include "libft.h"
+
+char    *ft_strdup(const char *s)
 {
     int		i;
 	char	*dest;
