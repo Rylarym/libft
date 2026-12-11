@@ -1,13 +1,23 @@
+/* ************************************************************************** */
+/*                                                                            */
+/*                                                        :::      ::::::::   */
+/*   ft_strlen.c                                        :+:      :+:    :+:   */
+/*                                                    +:+ +:+         +:+     */
+/*   By: mdelapor <mdelapor@student.42nice.fr>      +#+  +:+       +#+        */
+/*                                                +#+#+#+#+#+   +#+           */
+/*   Created: 2026/12/05 17:45:19 by mdelapor          #+#    #+#             */
+/*   Updated: 2026/12/05 17:45:19 by mdelapor         ###   ########.fr       */
+/*                                                                            */
+/* ************************************************************************** */
+
 #include "libft.h"
 
-int ft_strlen(char *str)
+size_t	ft_strlen(const char *str)
 {
-    int i = 0;
+	size_t	i;
 
-    while (str[i] != '\0')
-    {
-        i++;
-    }
-
-    return (i);
+	i = 0;
+	while (str[i] != '\0')
+		i++;
+	return (i);
 }
