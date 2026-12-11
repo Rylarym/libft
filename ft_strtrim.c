@@ -12,7 +12,7 @@
 
 #include "libft.h"
 
-char    *ft_strtrim(char const *s1, char const *set)
+char	*ft_strtrim(char const *s1, char const *set)
 {
 	char	*str;
 	size_t	i;
@@ -32,11 +32,7 @@ char    *ft_strtrim(char const *s1, char const *set)
 		return (NULL);
 	x = 0;
 	while (i < j)
-	{
-		str[x] = s1[i];
-		i++;
-		x++;
-	}
+		str[x++] = s1[i++];
 	str[x] = '\0';
 	return (str);
 }

@@ -12,43 +12,44 @@
 
 #include "libft.h"
 
-int ft_nbrlen(int n)
+static int	ft_nbrlen(long n)
 {
-	int i;
+	int	len;
 
-	i = 0;
+	len = 0;
 	if (n <= 0)
-		i++;
+		len++;
 	while (n)
 	{
 		n /= 10;
-		i++;
+		len++;
 	}
-	return (i);
+	return (len);
 }
 
-char    *ft_itoa(int n)
+char	*ft_itoa(int n)
 {
-	int     size;
-	char    *str;
-	int     i;
+	long	nb;
+	int		size;
+	char	*str;
 
-	i = 0;
-	size = ft_nbrlen(n);
+	nb = n;
+	size = ft_nbrlen(nb);
 	str = malloc(sizeof(char) * (size + 1));
 	if (!str)
 		return (NULL);
-	if (n < 0)
+	str[size] = '\0';
+	if (nb < 0)
 	{
 		str[0] = '-';
-		n *= -1;
+		nb = -nb;
 	}
-	while ((i < size && str[0] != '-') || i < size - 1)
+	if (nb == 0)
+		str[0] = '0';
+	while (nb)
 	{
-		str[size - 1 - i] = n % 10 + '0';
-		n /= 10;
-		i++;
+		str[--size] = nb % 10 + '0';
+		nb /= 10;
 	}
-	str[size] = '\0';
 	return (str);
 }

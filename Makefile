@@ -58,8 +58,8 @@ all: $(NAME)
 $(NAME) : $(OBJS)
 	$(AR) $@ $^
 
-%.o: %.c
-	$(CC) $(CFLAGS) -I $(INCS) -c $< -o $(<:.c=.o)
+%.o: %.c libft.h
+	$(CC) $(CFLAGS) -I $(INCS) -c $< -o $@
 
 clean :
 	$(CL) $(OBJS)

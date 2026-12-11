@@ -12,29 +12,28 @@
 
 #include "libft.h"
 
-char    *ft_substr(char const *s, unsigned int start, size_t len)
+char	*ft_substr(char const *s, unsigned int start, size_t len)
 {
-	size_t  i;
-	size_t  str_len;
-	char    *sub;
+	size_t	i;
+	size_t	str_len;
+	char	*sub;
 
 	if (!s)
 		return (NULL);
 	str_len = ft_strlen(s);
 	if (start >= str_len)
-		return (ft_substr(""));
-	i = str_len - start;
-	if (i > len)
-		i = len;
-	sub = malloc (sizeof(char) * len + 1);
+		return (ft_strdup(""));
+	if (len > str_len - start)
+		len = str_len - start;
+	sub = malloc(sizeof(char) * (len + 1));
 	if (!sub)
 		return (NULL);
-	while (s[start] && i < len)
+	i = 0;
+	while (i < len)
 	{
-		sub[i] = s[start];
-		start++;
+		sub[i] = s[start + i];
 		i++;
 	}
-	sub[i] = 0;
+	sub[i] = '\0';
 	return (sub);
 }
